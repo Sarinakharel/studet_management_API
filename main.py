@@ -24,3 +24,19 @@ def get_student_by_id(student_id:str):
 
     
     return data[student_id]
+
+
+#feature three: filter student by their name 
+@app.get("/student")
+def fetch_student_by_name(name:str):
+    data=read_data()
+    filtered_data={}
+
+    for student_id,info in data.items():
+        if info["name"].lower()==name.lower():
+            filtered_data[student_id]=info
+
+    if not filtered_data:
+        raise HTTPException(status_code=404,detail=f"student with the name {name} not found")
+
+    return filtered_data
