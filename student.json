@@ -1,0 +1,23 @@
+{
+    "S001":{
+        "name":"Sarina kharel",
+        "age":20,
+        "gender":"female",
+        "address":"butwal",
+        "course":"CSIT"
+    },
+    "S002":{
+        "name":"Sarthak kharel",
+        "age":19,
+        "gender":"male",
+        "address":"Chhapiya",
+        "course":"CA"
+    },
+    "S003":{
+        "name":"Bindu Panthe",
+        "age":22,
+        "gender":"female",
+        "address":"Yogikuti",
+        "course":"BBS"
+    }
+}
