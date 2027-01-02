@@ -55,3 +55,25 @@ def get_student_by_course(course:str):
         raise HTTPException(status_code=404,detail=f"student with the course {course} not found")
 
     return filtered_students_by_course
+
+#feature five:sort student by their name ,age 
+SORT_FIELDS=["name",'age']
+SORT_ORDER=["asc","desc"]
+
+@app.get("/students/sort")
+def sort_students(sort_by:str,order:str):
+    if sort_by not in SORT_FIELDS:
+        raise HTTPException(status_code=400,detail=f"invalid sort field {sort_by}.valid fields are {SORT_FIELDS}")
+
+    if order not in SORT_ORDER:
+        raise HTTPException(status_code=400,detail=f"invalid sort order{order}.valid orders are {SORT_ORDER}")
+
+    data=read_data()
+    student=[]
+    for student_id,info in data.items():
+        info["id"]=student_id
+        student.append(info)
+
+    reverse=(order=="desc")
+    sort_student=sorted(student,key=lambda x:x[sort_by],reverse=reverse)
+    return sort_student
