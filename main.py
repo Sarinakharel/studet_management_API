@@ -84,3 +84,22 @@ def sort_students(sort_by:str,order:str):
 def paginate_student(page:int=Query(1,ge=1,description="The page number you want to view")
                      ,limit:int=Query(2,ge=1, le=100 ,description="The number of students to display per page")):
     data=read_data()
+
+    #step1:turn the dictionary into a list and putting the student id into the list 
+
+    student_list=[]
+    for student_id ,info in data.items():
+        info["id"]=student_id
+        student_list.append(info)
+
+    start=(page-1)*limit
+    end=start+limit
+    page_student=student_list[start:end]
+    total_student=len(student_list)
+
+    return{
+        "page":page,
+        "limit":limit,
+        "total_student":total_student,
+        "students":page_student
+    }
