@@ -1,4 +1,4 @@
-from fastapi import FastAPI,HTTPException
+from fastapi import FastAPI,HTTPException, Query
 import json
 app=FastAPI()
 
@@ -77,3 +77,10 @@ def sort_students(sort_by:str,order:str):
     reverse=(order=="desc")
     sort_student=sorted(student,key=lambda x:x[sort_by],reverse=reverse)
     return sort_student
+
+
+#feature six :fetching data pagewise 
+@app.get("/paginate")
+def paginate_student(page:int=Query(1,ge=1,description="The page number you want to view")
+                     ,limit:int=Query(2,ge=1, le=100 ,description="The number of students to display per page")):
+    data=read_data()
